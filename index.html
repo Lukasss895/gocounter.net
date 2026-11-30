@@ -259,6 +259,7 @@
     border: 1px solid var(--signal-dim);
   }
 
+  .news-card .thumb.img-v1-3 { background-image: url('update-v1-3.png'); }
   .news-card .thumb.img-v1-2 { background-image: url('update-v1-2.png'); }
   .news-card .thumb.img-v1-1 { background-image: url('update-v1-1.png'); }
   .news-card .thumb.img-v1-0 { background-image: url('update-v1-0.png'); }
@@ -565,11 +566,21 @@
 
     <!-- HLAVNÉ AKTUÁLNE UPDATY -->
     <div class="news-grid">
+      <div class="news-card" data-update="v1_3">
+        <div class="thumb img-v1-3">
+          <span class="news-badge">v1.3 · Winter</span>
+        </div>
+        <span class="news-date">1 DEC 2026 — GO:COUNTER</span>
+        <h3>1.3 Winter Update</h3>
+        <p>Fixed trading on website, winter maps in Competitive, winter classic map pool, FastDL fixes, new launcher, renovated download site, team registration &amp; support fixes, and reduced lag in Retakes &amp; Wingman.</p>
+        <span class="news-more">Read full changelog ↗</span>
+      </div>
+
       <div class="news-card" data-update="v1_2">
         <div class="thumb img-v1-2">
-          <span class="news-badge">v1.2 · Recent</span>
+          <span class="news-badge">v1.2</span>
         </div>
-        <span class="news-date">Recent Update — GO:COUNTER</span>
+        <span class="news-date">UPDATE — GO:COUNTER</span>
         <h3>v1.2 - GO:COUNTER Pre-Winter Update</h3>
         <p>Updated servers and optimized ping, browser inventory &amp; trading, 8 new Music Kits, HNS wallhack grenade, 128-tick adjustments and map pool overhaul.</p>
         <span class="news-more">Read full changelog ↗</span>
@@ -579,7 +590,7 @@
         <div class="thumb img-v1-1">
           <span class="news-badge">v1.1</span>
         </div>
-        <span class="news-date">Update — GO:COUNTER</span>
+        <span class="news-date">UPDATE — GO:COUNTER</span>
         <h3>v1.1 - GO:COUNTER Better Than Before!</h3>
         <p>New main menu design, Operation Wildfire active, working inventory &amp; keyless cases, 4 game mode servers, match rewards and low-end PC optimization.</p>
         <span class="news-more">Read full changelog ↗</span>
@@ -668,9 +679,9 @@
 <div class="modal-overlay" id="updateModal">
   <div class="modal-box">
     <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-    <span class="update-ver" id="modalVer">v1.2</span>
+    <span class="update-ver" id="modalVer">v1.3</span>
     <h3 id="modalTitle">Server Update</h3>
-    <span class="modal-date" id="modalDate">RECENT UPDATE - GO:COUNTER</span>
+    <span class="modal-date" id="modalDate">1 DEC 2026 - GO:COUNTER</span>
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
@@ -806,10 +817,29 @@
   const modalBody = document.getElementById('modalBody');
 
   const updatesData = {
+    'v1_3': {
+      ver: 'v1.3',
+      title: '1.3 Winter Update',
+      date: '1 DEC 2026 - GO:COUNTER',
+      body: `
+        <ul class="modal-list">
+          <li>Fixed trading on website</li>
+          <li>Added Winter Maps to Competitive</li>
+          <li>Added some new features to server</li>
+          <li>Changed map pool from classic to winter classic</li>
+          <li>FastDL fixed some issues with maps</li>
+          <li>New launcher with updates coming soon!</li>
+          <li>Renovated website where you download the GO:COUNTER</li>
+          <li>Fixed Register Team on website</li>
+          <li>Fixed support on website</li>
+          <li>Fixed lags on this servers retakes,wingman</li>
+        </ul>
+      `
+    },
     'v1_2': {
       ver: 'v1.2',
       title: 'v1.2 - GO:COUNTER Pre-Winter Update',
-      date: 'RECENT UPDATE - GO:COUNTER',
+      date: 'UPDATE - GO:COUNTER',
       body: `
         <ul class="modal-list">
           <li>Updated servers and optimized ping</li>
