@@ -259,8 +259,26 @@
     border: 1px solid var(--signal-dim);
   }
 
+  .news-card .thumb.img-v1-2 { background-image: url('update-v1-2.png'); }
+  .news-card .thumb.img-v1-1 { background-image: url('update-v1-1.png'); }
+  .news-card .thumb.img-v1-0 { background-image: url('update-v1-0.png'); }
   .news-card .thumb.img-hybrid { background-image: url('steamnosteam.png'); }
   .news-card .thumb.img-retakes { background-image: url('imageretakes.png'); }
+
+  .news-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--void);
+    background: var(--wildfire-gradient);
+    padding: 3px 10px;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
 
   .news-date{
     font-family:'Barlow Condensed'; font-size:13px; color:var(--toxic);
@@ -268,6 +286,55 @@
   }
   .news-card h3{font-size:24px; line-height:1.15; text-transform:none; font-weight:600;}
   .news-card p{font-size:14.5px; color:var(--ash-dim);}
+  .news-more{
+    margin-top: auto;
+    padding-top: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+  .news-card:hover .news-more{ color: var(--toxic); }
+
+  /* OLDER UPDATES SEKCE */
+  .older-updates-bar{
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .older-updates-bar::before,
+  .older-updates-bar::after{
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--steel);
+  }
+  .older-updates-wrap{
+    display: none;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px dashed var(--steel);
+  }
+  .older-updates-wrap.open{
+    display: block;
+    animation: fadeSlide 0.25s ease;
+  }
+  .older-updates-label{
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ash-dim);
+    margin-bottom: 18px;
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
  
   .modal-overlay{
     position:fixed; inset:0; z-index:100;
@@ -303,6 +370,9 @@
   .modal-date{font-size:13px; color:var(--toxic); font-family:'Barlow Condensed'; font-weight: 600;}
   .modal-body{margin-top:24px; font-size:15.5px; color:var(--ash); display:flex; flex-direction:column; gap:14px;}
   .modal-body h4{font-family:'Barlow'; text-transform:none; color:var(--toxic); font-size:16px; font-weight:600; margin-top:6px;}
+  .modal-list{list-style:none; display:flex; flex-direction:column; gap:8px; padding-left:4px;}
+  .modal-list li{position:relative; padding-left:18px; line-height:1.45;}
+  .modal-list li::before{content:'–'; position:absolute; left:0; color:var(--toxic); font-weight:700;}
 
   .custom-box {
     background: var(--panel2); 
@@ -488,22 +558,69 @@
     <div class="sec-head">
       <div>
         <h2>Updates & Patch Notes</h2>
-        <p>Latest changes from the server setup.</p>
+        <p>Latest changes from the server setup. Click any update to read the full changelog.</p>
       </div>
       <span class="sec-num">04 / changelog</span>
     </div>
+
+    <!-- HLAVNÉ AKTUÁLNE UPDATY -->
     <div class="news-grid">
-      <div class="news-card" data-update="v2">
-        <div class="thumb img-hybrid"></div>
-        <span class="news-date">15.9.2026</span>
-        <h3>Steam & Non-Steam Compatibility</h3>
-        <p>Successfully launched the hybrid server mode, allowing players using both official Steam and Non-Steam versions to connect seamlessly.</p>
+      <div class="news-card" data-update="v1_2">
+        <div class="thumb img-v1-2">
+          <span class="news-badge">v1.2 · Recent</span>
+        </div>
+        <span class="news-date">Recent Update — GO:COUNTER</span>
+        <h3>v1.2 - GO:COUNTER Pre-Winter Update</h3>
+        <p>Updated servers and optimized ping, browser inventory &amp; trading, 8 new Music Kits, HNS wallhack grenade, 128-tick adjustments and map pool overhaul.</p>
+        <span class="news-more">Read full changelog ↗</span>
       </div>
-      <div class="news-card" data-update="v1">
-        <div class="thumb img-retakes"></div>
-        <span class="news-date">Sep 13</span>
-        <h3>New rank system + Retakes mode</h3>
-        <p>Two changes landed in the community mod today — both requested by pretty much everyone in the Discord since day one.</p>
+
+      <div class="news-card" data-update="v1_1">
+        <div class="thumb img-v1-1">
+          <span class="news-badge">v1.1</span>
+        </div>
+        <span class="news-date">Update — GO:COUNTER</span>
+        <h3>v1.1 - GO:COUNTER Better Than Before!</h3>
+        <p>New main menu design, Operation Wildfire active, working inventory &amp; keyless cases, 4 game mode servers, match rewards and low-end PC optimization.</p>
+        <span class="news-more">Read full changelog ↗</span>
+      </div>
+
+      <div class="news-card" data-update="v1_0">
+        <div class="thumb img-v1-0">
+          <span class="news-badge">v1.0</span>
+        </div>
+        <span class="news-date">20 OCT 2026 — GO:COUNTER</span>
+        <h3>v1.0 - GO:COUNTER 2016 Era Begins!</h3>
+        <p>Launch of the GO:COUNTER project with custom launcher, simplified 3-tab main menu, Play with Friends lobby, Wingman, Retakes and Matchmaking Browser.</p>
+        <span class="news-more">Read full changelog ↗</span>
+      </div>
+    </div>
+
+    <!-- TLAČIDLO NA ROZBALENIE STARŠÍCH UPDATOV -->
+    <div class="older-updates-bar">
+      <button type="button" class="btn-ghost" id="toggleOlderUpdates" aria-expanded="false">
+        Older Updates (2) ▼
+      </button>
+    </div>
+
+    <!-- SKRYTÉ STARŠIE UPDATY -->
+    <div class="older-updates-wrap" id="olderUpdatesWrap">
+      <div class="older-updates-label">Archive — Previous Releases</div>
+      <div class="news-grid">
+        <div class="news-card" data-update="v2">
+          <div class="thumb img-hybrid"></div>
+          <span class="news-date">15.9.2026</span>
+          <h3>Steam &amp; Non-Steam Compatibility</h3>
+          <p>Successfully launched the hybrid server mode, allowing players using both official Steam and Non-Steam versions to connect seamlessly.</p>
+          <span class="news-more">Read full changelog ↗</span>
+        </div>
+        <div class="news-card" data-update="v1">
+          <div class="thumb img-retakes"></div>
+          <span class="news-date">Sep 13</span>
+          <h3>New rank system + Retakes mode</h3>
+          <p>Two changes landed in the community mod today — both requested by pretty much everyone in the Discord since day one.</p>
+          <span class="news-more">Read full changelog ↗</span>
+        </div>
       </div>
     </div>
   </div>
@@ -551,9 +668,9 @@
 <div class="modal-overlay" id="updateModal">
   <div class="modal-box">
     <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-    <span class="update-ver" id="modalVer">v1.1</span>
+    <span class="update-ver" id="modalVer">v1.2</span>
     <h3 id="modalTitle">Server Update</h3>
-    <span class="modal-date" id="modalDate">15.9.2026</span>
+    <span class="modal-date" id="modalDate">RECENT UPDATE - GO:COUNTER</span>
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
@@ -669,6 +786,17 @@
     const open = navlinks.style.display === 'flex';
     navlinks.style.cssText = open ? '' : 'display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; background:#070906; padding:20px 28px; border-bottom:2px solid #C7D400; gap:18px; z-index:999; box-shadow: 0 10px 30px rgba(0,0,0,0.8);';
   });
+
+  // OLDER UPDATES TOGGLE
+  const toggleOlderBtn = document.getElementById('toggleOlderUpdates');
+  const olderWrap = document.getElementById('olderUpdatesWrap');
+  if (toggleOlderBtn && olderWrap) {
+    toggleOlderBtn.addEventListener('click', () => {
+      const isOpen = olderWrap.classList.toggle('open');
+      toggleOlderBtn.setAttribute('aria-expanded', String(isOpen));
+      toggleOlderBtn.textContent = isOpen ? 'Hide Older Updates ▲' : 'Older Updates (2) ▼';
+    });
+  }
  
   const modal = document.getElementById('updateModal');
   const modalClose = document.getElementById('modalClose');
@@ -678,13 +806,102 @@
   const modalBody = document.getElementById('modalBody');
 
   const updatesData = {
-    'v2': {
+    'v1_2': {
+      ver: 'v1.2',
+      title: 'v1.2 - GO:COUNTER Pre-Winter Update',
+      date: 'RECENT UPDATE - GO:COUNTER',
+      body: `
+        <ul class="modal-list">
+          <li>Updated servers and optimized ping</li>
+          <li>New Inventory and trading in browser</li>
+          <li>Fixed Hide &amp; Seek and not downloading maps</li>
+          <li>Fixed FastDL doesn´t downloading new mvp and maps</li>
+          <li>New 8 Music Kits on servers</li>
+          <li>Fixed rank in mode Wingman</li>
+          <li>Removed broken maps from map pool</li>
+          <li>Fixed mapchooser in the end of game (Wingman a HNS)</li>
+          <li>Removed 128-TICK in this modes HNS and Retakes</li>
+          <li>Added 128-TICK in this modes Competitive and Wingman</li>
+          <li>Map pool has changed</li>
+          <li>Fixed bugs with zeus</li>
+          <li>Fixed mapgroups</li>
+          <li>Fixed Rewards</li>
+          <li>Added new plugin to HNS for better experience</li>
+          <li>In HNS ct has 1 wallhack granade</li>
+          <li>Fixed pictures in Browser Inventory</li>
+          <li>Fixed high ping in Retakes</li>
+          <li>Winter maps and update Coming Soon!</li>
+        </ul>
+      `
+    },
+    'v1_1': {
       ver: 'v1.1',
+      title: 'v1.1 - GO:COUNTER Better Than Before!',
+      date: 'UPDATE - GO:COUNTER',
+      body: `
+        <ul class="modal-list">
+          <li>New main menu design</li>
+          <li>Operation Wildfire Activate</li>
+          <li>Now the inventory is working</li>
+          <li>New 4 Servers with different modes: Wingman, Hide &amp; Seek, Competitive, Retakes</li>
+          <li>New reward system which you got something to inventory when you play on servers</li>
+          <li>New find a match system</li>
+          <li>The CS:GO is now optimized for low-end PCs</li>
+          <li>Updated Wildfire Operation</li>
+          <li>Customized Main Menu UI</li>
+          <li>The CS:GO now loaded faster than before and load maps</li>
+          <li>Starter pack to inventory (it's a surprise)</li>
+          <li>The cases now don't need keys</li>
+          <li>Now working play with friends, but competitive is bugged so play other modes</li>
+          <li>My new website is added to lobby</li>
+          <li>Trailer will come soon</li>
+          <li>GO:COUNTER will come soon with full functionality</li>
+          <li>Fixed -insecure error</li>
+          <li>Fixed some bugs when you play with friends</li>
+          <li>Servers now run on Public IP so sometimes you may have a high ping (50 or 90)</li>
+          <li>FastDL is now fully functional</li>
+          <li>Fixed errors when you play as CT in Agency</li>
+          <li>In GO:COUNTER .zip you have 2 Launch Options</li>
+          <li>Fixed MVP plugin and music kits</li>
+        </ul>
+      `
+    },
+    'v1_0': {
+      ver: 'v1.0',
+      title: 'v1.0 - GO:COUNTER 2016 Era Begins!',
+      date: '20 OCT 2026 - GO:COUNTER',
+      body: `
+        <p>Welcome to the beginning of the GO:COUNTER project!</p>
+        <h4>Launcher &amp; Main Menu</h4>
+        <ul class="modal-list">
+          <li>Custom modified launcher optimized for a smoother and faster gaming experience.</li>
+          <li>Cleaned up main menu: simplified from 5 tabs to 3 essential ones (PLAY, INVENTORY, OPTIONS).</li>
+          <li>Working "Play with Friends" lobby: invite and play together with your friends!</li>
+        </ul>
+        <h4>Inventory &amp; Upcoming Events</h4>
+        <ul class="modal-list">
+          <li>Inventory system is currently in development and is planned to release around November or December.</li>
+          <li>Festive update planned for December with custom Christmas-themed maps!</li>
+        </ul>
+        <h4>Game Modes</h4>
+        <ul class="modal-list">
+          <li><strong>Wingman:</strong> Our official custom mode inspired by 2018 Wingman, updated with a fresh map pool.</li>
+          <li><strong>Retakes:</strong> Powered by splewis’ popular plugin from GitHub.</li>
+        </ul>
+        <h4>Custom Matchmaking Browser</h4>
+        <ul class="modal-list">
+          <li>Built our own Play Matchmaking system! You can access it directly in-game via the main menu browser. Simply pick your mode, wait for a match, hit Accept, and connect via the IP address provided in your console.</li>
+        </ul>
+        <p>Enjoy this fresh start and thank you for being part of the GO:COUNTER community!</p>
+      `
+    },
+    'v2': {
+      ver: 'ARCHIVE v1.1',
       title: 'Server Update (Steam & Non-Steam Compatibility)',
       date: '15.9.2026',
       body: `
         <p>Major milestone reached for our community infrastructure to ensure everyone can join the action.</p>
-        <h4>Steam & Non-Steam Support</h4>
+        <h4>Steam &amp; Non-Steam Support</h4>
         <p>Successfully launched the hybrid server mode, allowing players using both the official Steam client and Non-Steam versions to connect seamlessly.</p>
         <h4>Lobby Stability</h4>
         <p>Fixed and stabilized server connections using a custom lobby reservation fix.</p>
@@ -693,7 +910,7 @@
       `
     },
     'v1': {
-      ver: 'v1.0',
+      ver: 'ARCHIVE v1.0',
       title: 'New rank system + Retakes mode',
       date: 'Sep 13',
       body: `
